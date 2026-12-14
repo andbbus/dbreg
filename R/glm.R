@@ -246,12 +246,13 @@ glm_temp_tables = function(conn) {
 }
 
 # Drops, until none is left, the FE levels whose outcome is all 0 (or, for
-# binomial, all 1): their FE would be infinite (fixest's fixef.rm =
-# "perfect_fit"). The dropped levels go to temporary tables (`create()`), so
+# binomial, all 1), optionally including singletons (perfect_fit).
+# The dropped levels go to temporary tables (`create()`), so
 # that each round filters the rows with a small join.
-glm_drop_perfect_fit = function(conn, fe, yvar, from_statement, binomial, create) {
+glm_drop_perfect_fit = function(conn, fe, yvar, from_statement, binomial, create, singletons) {
   backend = detect_backend(conn)
   perfect = paste0("MAX(", yvar, ") <= 0", if (binomial) paste0(" OR MIN(", yvar, ") >= 1"))
+  if (singletons) perfect = paste(perfect, "OR COUNT(*) = 1")
   repeat {
     before = from_statement
     for (f in fe) {
@@ -293,8 +294,9 @@ execute_glm_strategy = function(inputs, chosen_strategy) {
   fsql = glm_family_sql(family, conn)
   binomial = fsql[["binomial"]]
   pw = if (is.null(weights)) "1.0" else weights
-  max_iter = getOption("dbreg.glm_max_iter", 25L)
-  tol = getOption("dbreg.glm_tol", 1e-8)
+  max_iter = inputs[["glm.iter"]]
+  tol = inputs[["glm.tol"]]
+  singletons = inputs[["fixef.rm"]] == "perfect_fit"
   valid_max_iter = length(max_iter) == 1L && is.numeric(max_iter) &&
     is.finite(max_iter) && max_iter >= 1 && max_iter <= .Machine[["integer.max"]] &&
     max_iter == floor(max_iter)
@@ -363,7 +365,7 @@ execute_glm_strategy = function(inputs, chosen_strategy) {
       }
     }
     sample_all = from_statement
-    from_statement = glm_drop_perfect_fit(conn, fe, y_sql, from_statement, binomial, tmp[["create"]])
+    from_statement = glm_drop_perfect_fit(conn, fe, y_sql, from_statement, binomial, tmp[["create"]], singletons)
     if (!identical(from_statement, sample_all)) {
       # The rows dropped (reported by print()): counted only when some were
       count_rows = function(from) as.numeric(db_query(conn, paste("SELECT", dialect_count(conn, alias = "n"), from))[["n"]])
@@ -374,8 +376,8 @@ execute_glm_strategy = function(inputs, chosen_strategy) {
         stop("No observations remain after removing fixed-effect levels with perfect fit.", call. = FALSE)
       }
       if (verbose) {
-        message(sprintf("[dbreg] %s observation(s) removed because of perfect fit (FE levels whose outcome is all 0%s)",
-                        format(n_perfect_fit, big.mark = ","), if (binomial) " or all 1" else ""))
+        message(sprintf("[dbreg] %s observation(s) removed because of perfect fit (fixef.rm = %s)",
+                        format(n_perfect_fit, big.mark = ","), inputs[["fixef.rm"]]))
       }
     }
   }
@@ -740,6 +742,8 @@ execute_glm_strategy = function(inputs, chosen_strategy) {
     family = family,
     deviance = dev,
     iterations = iter,
+    converged = converged,
+    fixef.rm = inputs[["fixef.rm"]],
     step_halvings = halvings,
     n_perfect_fit = n_perfect_fit,
     fe_values = fe_values,

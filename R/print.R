@@ -90,9 +90,10 @@ print.dbreg = function(x, fe = FALSE, ...) {
   n_pf = x[["n_perfect_fit"]]
   if (!is.null(n_pf) && n_pf > 0) {
     cat(sprintf(
-      "%s observation%s removed because of perfect fit (FE levels whose outcome is all 0%s)\n",
+      "%s observation%s removed because of perfect fit (FE levels whose outcome is all 0%s%s)\n",
       prettyNum(n_pf, big.mark = ","), if (n_pf == 1) " was" else "s were",
-      if (isTRUE(x[["family"]][["family"]] %in% c("binomial", "quasibinomial"))) " or all 1" else ""
+      if (isTRUE(x[["family"]][["family"]] %in% c("binomial", "quasibinomial"))) " or all 1" else "",
+      if (identical(x[["fixef.rm"]], "perfect_fit")) ", or singletons" else ""
     ))
   }
 

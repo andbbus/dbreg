@@ -6,6 +6,10 @@ _This NEWS file is best viewed on our [website](https://grantmcdermott.com/dbreg
 
 ### New features
 
+- `dbpois()` fits database-backed PPML models with a `fepois()`-style
+  interface. It removes singleton and all-zero fixed effects recursively.
+  Existing `dbreg()` GLM calls retain their original sample rules.
+
 - Multiway and interacted clustering, with **fixest**-style syntax, e.g.
   `vcov = ~firm + year` give twoway clustering _a la_ Cameron, Gelbach and
   Miller (2011), while `vcov = ~firm^year` interacts the clusters. Also

@@ -41,6 +41,11 @@
 #' Also supported: `binomial` and `quasibinomial` (logit, probit or cloglog
 #' link), and `poisson` and `quasipoisson` (log link). See the Generalized
 #' Linear Models section below.
+#' @param fixef.rm For GLMs, remove FE levels with infinite coefficients
+#'   (`"infinite_coef"`, default), or recursively remove singletons too
+#'   (`"perfect_fit"`, the default in [dbpois()]).
+#' @param glm.iter,glm.tol Maximum IRLS iterations and relative deviance
+#'   tolerance for GLMs. Defaults come from the corresponding dbreg options.
 #' @param offset Column whose values enter the linear predictor with a
 #' coefficient fixed at 1: a column name, or a one-sided formula of the
 #' column or of `log()`, `exp()` or `sqrt()` of it (e.g. `~log(exposure)`).
@@ -396,7 +401,10 @@ dbreg = function(
   # (after the arguments of earlier versions, which positional calls keep)
   family = "gaussian",
   offset = NULL,
-  ...
+  ...,
+  fixef.rm = c("infinite_coef", "perfect_fit"),
+  glm.iter = getOption("dbreg.glm_max_iter", 25L),
+  glm.tol = getOption("dbreg.glm_tol", 1e-8)
 ) {
 
   verbose = isTRUE(verbose)
@@ -443,6 +451,9 @@ dbreg = function(
 
   # GLMs: IRLS on the moments or demean frames (R/glm.R)
   if (!is.null(family)) {
+    inputs[["fixef.rm"]] = match.arg(fixef.rm)
+    inputs[["glm.iter"]] = glm.iter
+    inputs[["glm.tol"]] = glm.tol
     chosen_strategy = glm_strategy(inputs)
     # (evaluated first: it registers the display names finalize reads)
     result = execute_glm_strategy(inputs, chosen_strategy)

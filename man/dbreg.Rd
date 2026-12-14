@@ -23,7 +23,10 @@ dbreg(
   verbose = getOption("dbreg.verbose", FALSE),
   family = "gaussian",
   offset = NULL,
-  ...
+  ...,
+  fixef.rm = c("infinite_coef", "perfect_fit"),
+  glm.iter = getOption("dbreg.glm_max_iter", 25L),
+  glm.tol = getOption("dbreg.glm_tol", 1e-08)
 )
 }
 \arguments{
@@ -160,6 +163,13 @@ regressors. \code{predict()} adds it back from \code{newdata}.}
 
 \item{...}{Additional arguments. Currently ignored, except to handle
 superseded arguments for backwards compatibility.}
+
+\item{fixef.rm}{For GLMs, remove FE levels with infinite coefficients
+(\code{"infinite_coef"}, default), or recursively remove singletons too
+(\code{"perfect_fit"}, the default in \code{\link[=dbpois]{dbpois()}}).}
+
+\item{glm.iter, glm.tol}{Maximum IRLS iterations and relative deviance
+tolerance for GLMs. Defaults come from the corresponding dbreg options.}
 }
 \value{
 A list of class "dbreg" containing various slots, including a table
