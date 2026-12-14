@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>news – dbreg</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">dbreg</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./vignettes/intro.html"> 
+<span class="menu-text">Get started</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorials" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tutorials</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorials">    
+        <li class="dropdown-header">Estimation</li>
+        <li>
+    <a class="dropdown-item" href="./vignettes/panel.html">
+ <span class="dropdown-text">Panel models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/glm.html">
+ <span class="dropdown-text">GLMs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/iv.html">
+ <span class="dropdown-text">IV/2SLS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./vignettes/binscatter.html">
+ <span class="dropdown-text">Binscatter</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Presentation</li>
+        <li>
+    <a class="dropdown-item" href="./vignettes/tables.html">
+ <span class="dropdown-text">Regression tables and plots</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Data</li>
+        <li>
+    <a class="dropdown-item" href="./vignettes/backends.html">
+ <span class="dropdown-text">Databases &amp; backends</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Performance</li>
+        <li>
+    <a class="dropdown-item" href="./vignettes/benchmarks.html">
+ <span class="dropdown-text">Benchmarks</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./man/dbreg.html"> 
+<span class="menu-text">Reference</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">About</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-about">    
+        <li>
+    <a class="dropdown-item" href="./NEWS.html">
+ <span class="dropdown-text">News</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./CITATION.html">
+ <span class="dropdown-text">Citation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./LICENSE.html">
+ <span class="dropdown-text">License</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/grantmcdermott/dbreg" target="_blank"> <i class="bi bi-github" role="img" aria-label="dbreg GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/gmcd.bsky.social" target="_blank"> <i class="bi bi-bluesky" role="img" aria-label="@gmcd.bsky.social">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/@gmcd" target="_blank"> <i class="bi bi-mastodon" role="img" aria-label="@gmcd@mastodon.social">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#news" id="toc-news" class="nav-link active" data-scroll-target="#news">News</a>
+  <ul class="collapse">
+  <li><a href="#development-version" id="toc-development-version" class="nav-link" data-scroll-target="#development-version">Development version</a>
+  <ul class="collapse">
+  <li><a href="#new-features" id="toc-new-features" class="nav-link" data-scroll-target="#new-features">New features</a></li>
+  <li><a href="#performance" id="toc-performance" class="nav-link" data-scroll-target="#performance">Performance</a></li>
+  <li><a href="#bug-fixes" id="toc-bug-fixes" class="nav-link" data-scroll-target="#bug-fixes">Bug fixes</a></li>
+  </ul></li>
+  <li><a href="#v0.0.4" id="toc-v0.0.4" class="nav-link" data-scroll-target="#v0.0.4">v0.0.4</a>
+  <ul class="collapse">
+  <li><a href="#new-features-1" id="toc-new-features-1" class="nav-link" data-scroll-target="#new-features-1">New features</a></li>
+  <li><a href="#bug-fixes-1" id="toc-bug-fixes-1" class="nav-link" data-scroll-target="#bug-fixes-1">Bug fixes</a></li>
+  <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
+  <li><a href="#internals" id="toc-internals" class="nav-link" data-scroll-target="#internals">Internals</a></li>
+  </ul></li>
+  <li><a href="#v0.0.3" id="toc-v0.0.3" class="nav-link" data-scroll-target="#v0.0.3">v0.0.3</a>
+  <ul class="collapse">
+  <li><a href="#website" id="toc-website" class="nav-link" data-scroll-target="#website">Website</a></li>
+  <li><a href="#breaking-changes" id="toc-breaking-changes" class="nav-link" data-scroll-target="#breaking-changes">Breaking changes</a></li>
+  <li><a href="#new-features-2" id="toc-new-features-2" class="nav-link" data-scroll-target="#new-features-2">New features</a></li>
+  </ul></li>
+  <li><a href="#v0.0.2" id="toc-v0.0.2" class="nav-link" data-scroll-target="#v0.0.2">v0.0.2</a></li>
+  <li><a href="#v0.0.1" id="toc-v0.0.1" class="nav-link" data-scroll-target="#v0.0.1">v0.0.1</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="news" class="level1">
+<h1>News</h1>
+<p><em>This NEWS file is best viewed on our <a href="https://grantmcdermott.com/dbreg/NEWS.html">website</a>.</em></p>
+<section id="development-version" class="level2">
+<h2 class="anchored" data-anchor-id="development-version">Development version</h2>
+<section id="new-features" class="level3">
+<h3 class="anchored" data-anchor-id="new-features">New features</h3>
+<ul>
+<li>Multiway and interacted clustering, with <strong>fixest</strong>-style syntax, e.g. <code>vcov = ~firm + year</code> give twoway clustering <em>a la</em> Cameron, Gelbach and Miller (2011), while <code>vcov = ~firm^year</code> interacts the clusters. Also available via <code>cluster = c("firm", "year")</code>. Supported in both <code>dbreg()</code> and <code>dbivreg()</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/125">#125</a>)</li>
+<li>The <code>weights</code> argument of <code>dbreg()</code> and <code>dbivreg()</code> now also accept a one-sided formula argument, e.g.&nbsp;<code>weights = ~w</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/126">#126</a>)</li>
+</ul>
+</section>
+<section id="performance" class="level3">
+<h3 class="anchored" data-anchor-id="performance">Performance</h3>
+<ul>
+<li>Faster auto strategy selection off DuckDB. Athena/Presto/Trino and Spark now estimate the compression ratio from one approximate (HyperLogLog) scan, as DuckDB already did, instead of an exact <code>SELECT DISTINCT</code> over the regressors and FE, which is slow on distributed engines. Other backends count rows and distinct tuples in one grouped query instead of two. With <code>verbose = TRUE</code>, the FE groups are counted in the same scan (and reported as approximate), and weighted two-way panels skip the balance check, which only matters for unweighted ones. (<a href="https://github.com/grantmcdermott/dbreg/issues/122">#122</a>)</li>
+</ul>
+</section>
+<section id="bug-fixes" class="level3">
+<h3 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h3>
+<ul>
+<li>Athena and BigQuery: the direct FE solver, alternating projections, GLMs and <code>dbbinsreg()</code> failed, because Athena has no temporary tables and BigQuery has them only in multi-statement scripts and sessions (and <strong>bigrquery</strong> runs each query as a job of its own). <strong>dbreg</strong> now creates regular tables and deletes them when done. (<a href="https://github.com/grantmcdermott/dbreg/issues/122">#122</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/123">#123</a>)
+<ul>
+<li>On Athena, Parquet tables under the connection’s <code>s3_staging_dir</code> (or <code>options(dbreg.athena_tmp_location)</code>), deleted with their S3 files.</li>
+<li>On BigQuery, tables in the connection’s default dataset (or <code>options(dbreg.bigquery_tmp_dataset)</code>), which also expire after a day in case R exits before they are deleted.</li>
+</ul></li>
+<li>BigQuery: factor and <code>i()</code> levels containing a quote or a backslash caused a syntax error, and floating-point <code>NaN</code> passed as a value (<a href="https://github.com/grantmcdermott/dbreg/issues/106">#106</a>). Clustering by a regressor or FE under <code>strategy = "compress"</code> (e.g. <code>y ~ x | year, vcov = ~year</code>) and factor columns named <code>lvl</code> also failed there, and <code>dbbinsreg()</code> sampling used <code>RANDOM()</code>, which BigQuery spells <code>RAND()</code>.</li>
+</ul>
+</section>
+</section>
+<section id="v0.0.4" class="level2">
+<h2 class="anchored" data-anchor-id="v0.0.4">v0.0.4</h2>
+<p><em><strong>dbreg</strong> v0.0.4 greatly expands the package’s scope, with many new features: instrumental-variables regression (<code>dbivreg()</code>), GLMs (Poisson and logit/probit), offsets, regression weights, <code>fixest</code>-style <code>i()</code> terms for event studies, and a fast direct solver for multi-way fixed effects. It also brings big performance improvements and many bug fixes. We welcomed <a href="https://github.com/vincentarelbundock"><span class="citation" data-cites="vincentarelbundock">@vincentarelbundock</span></a> and <a href="https://github.com/wklimowicz"><span class="citation" data-cites="wklimowicz">@wklimowicz</span></a> as core contributors to the project. This is one of our last planned soft releases before we submit to CRAN.</em></p>
+<section id="new-features-1" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-1">New features</h3>
+<ul>
+<li>Added <code>dbivreg()</code> for instrumental-variables (2SLS) regression on database backends. Uses <code>fixest</code>-style IV formulas, e.g.&nbsp;<code>y ~ x | d ~ z</code> or <code>y ~ x | fe1 + fe2 | d ~ z</code>, and supports multiple endogenous regressors, factors/interactions, weights, and iid, HC1, or clustered SEs (incl. <code>ssc</code>). Estimation is exact via the <code>"moments"</code>, <code>"demean"</code> (any number of FE), and <code>"compress"</code> (no FE) strategies. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li>Generalized linear models: <code>dbreg(..., family = poisson)</code> (also <code>quasipoisson</code>, and <code>binomial</code> and <code>quasibinomial</code> with logit, probit or cloglog links). They are fit by iteratively reweighted least squares, each iteration a weighted least squares pass in SQL, with any number of fixed effects (solved directly at each iteration), weights, and iid, HC1 or clustered standard errors. Convergence, step halving and the small sample correction of iid standard errors are those of <code>fixest::feglm()</code>, whose results they match. <code>predict()</code> returns the response or, with <code>type = "link"</code>, the linear predictor. FE levels with perfect fit are dropped, and <code>print()</code> reports their rows; fitted values numerically 0 or 1 give a warning, as in <code>glm()</code>, but separation is not removed. (<a href="https://github.com/grantmcdermott/dbreg/issues/94">#94</a>)</li>
+<li><code>dbreg()</code> gains an <code>offset</code> argument (a column name or one-sided formula, as in <code>fixest</code>, which can apply <code>log()</code>, <code>exp()</code> or <code>sqrt()</code> to the column, e.g.&nbsp;<code>~log(exposure)</code>): it enters the linear predictor of GLMs, and linear models regress the outcome less the offset. (<a href="https://github.com/grantmcdermott/dbreg/issues/94">#94</a>)</li>
+<li>Added support for weighted regression via the new <code>weights</code> argument. Accepts a column name string and is compatible with all strategies and SE types (iid, HC1, clustered). (<a href="https://github.com/grantmcdermott/dbreg/issues/12">#12</a>)</li>
+<li>Formulas now support <code>fixest</code>-style <code>i()</code> terms, e.g. <code>dbreg(y ~ i(period, treat, ref = 5) | id + period, ...)</code> for event studies, in <code>dbreg()</code> and <code>dbivreg()</code> and across all strategies. Supports <code>i(f)</code>, <code>i(f, x)</code> with numeric or logical <code>x</code>, and the <code>ref</code> and <code>keep</code> arguments. Coefficients are named as in <code>fixest</code> (e.g.&nbsp;<code>period::1:treat</code>). (<a href="https://github.com/grantmcdermott/dbreg/issues/82">#82</a>)</li>
+<li>The <code>"demean"</code> strategy now supports three or more fixed effects via alternating projections (AP). Previously this was limited to at most two FE. The <code>"auto"</code> heuristic will select <code>"demean"</code> (AP) for 3+ FE when compression is not viable. (<a href="https://github.com/grantmcdermott/dbreg/issues/12">#12</a>)</li>
+<li>For unbalanced two-way panels, <code>strategy = "auto"</code> now routes to <code>"demean"</code> via alternating projections instead of erroring. Users no longer need to explicitly choose between <code>"compress"</code> and <code>"mundlak"</code> for these cases.</li>
+<li>Faster multi-way fixed effects with <code>strategy = "demean"</code>: a direct solver replaces alternating projections, which were slow or failed to converge on poorly connected FE. On well-connected FE, which are quick to solve either way, alternating projections can still be 2-3x faster. On backends other than DuckDB, the direct solver reads crosstabs of the FE into R over the network, and is used only when they have at most <code>dbreg.fe_max_crosstab</code> rows (default 1e7). It is tested on DuckDB and Spark; elsewhere, an error in it falls back to alternating projections with a warning asking for a bug report. Opt out with <code>options(dbreg.ap_solver = "iterative")</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/89">#89</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/104">#104</a>)</li>
+<li>The <code>"moments"</code> strategy is much faster with factor regressors, including <code>i()</code> terms and interactions with factors. Instead of expanding every factor into dummies and summing the products of every pair of dummies on every row, it aggregates the numeric cross-products within factor cells in a single <code>GROUP BY</code> and assembles X’X in R. Same results, up to rounding. On 2e7 rows, <code>y ~ x1 + x2 + f</code> with a 50-level factor <code>f</code> went from 9 s to 0.4 s, and <code>y ~ x1 * f</code> from 49 s to 0.2 s. HC1 standard errors use the same aggregation. See <code>dbreg.factor_moments_max</code> in <code>?dbreg-options</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/92">#92</a>)</li>
+<li>Clustered standard errors with the <code>"moments"</code> strategy and factor regressors use the same factor cells: the residual-weighted sums are grouped by cluster and cell, and each cluster’s scores are summed from its cells rather than from every row and dummy. On 5e6 rows with 1,000 clusters, <code>y ~ x1 * f</code> (a 50-level <code>f</code>) went from 1.5 s to 0.5 s; the gain is smaller with fewer factor columns or many more clusters. (<a href="https://github.com/grantmcdermott/dbreg/issues/111">#111</a>)</li>
+<li><code>strategy = "auto"</code> decides faster: without fixed effects, continuous regressors now go straight to <code>"moments"</code> without estimating the compression; on DuckDB the compression is estimated in one scan with an approximate distinct count; and the distinct fixed-effect groups are only counted for <code>verbose</code> output. On 2e7 rows, this cut the overhead of the decision from about 0.3 s to 0.07 s. (<a href="https://github.com/grantmcdermott/dbreg/issues/92">#92</a>)</li>
+<li><code>dbbinsreg()</code> is much faster and lighter on memory for unconstrained binscatters (<code>smooth = 0</code>, the default). Bin assignment, bin geometry and the regression now all run in the database, and only aggregates return to R. Previously every row was fetched into R first. Without fixed effects, <code>strategy = "auto"</code> now lets <code>dbreg()</code> switch to <code>"moments"</code> when the binned data don’t compress well (e.g.&nbsp;a continuous <code>x</code> with <code>p &gt; 0</code>). On the NYC taxi data (178M rows, DuckDB), the README example drops from 76s to 21s, and a degree-1 fit with a control from 714s to 6s, with peak R memory falling from 15-72 GB to under 0.25 GB. (<a href="https://github.com/grantmcdermott/dbreg/issues/86">#86</a>)</li>
+<li>Alternating projections on Spark/Databricks now use sequential SQL window functions (both unweighted and weighted) and batch three cycles per temporary table write, controlled by the new <code>dbreg.ap_method</code> and <code>dbreg.ap_batch_size</code> options. (<a href="https://github.com/grantmcdermott/dbreg/issues/80">#80</a>)</li>
+<li>Collinear regressors are detected much faster with many regressors (e.g. 6,500: from 40 s to about 1 s), via a blocked Cholesky factorization rather than R’s unblocked QR. Of collinear regressors, the later ones are still dropped; collinearity is now judged relative to each regressor’s own scale, so a regressor is no longer dropped just because another one is on a much larger scale. (<a href="https://github.com/grantmcdermott/dbreg/issues/91">#91</a>)</li>
+<li>In-memory data (including <code>data.table</code>s and tibbles) is registered with DuckDB without first copying its columns, and <code>strategy = "auto"</code> counts distinct values in the database, stopping as soon as a regressor is found to be continuous. (<a href="https://github.com/grantmcdermott/dbreg/issues/90">#90</a>)</li>
+<li>New <code>?dbreg-options</code> help page documenting all global options.</li>
+</ul>
+</section>
+<section id="bug-fixes-1" class="level3">
+<h3 class="anchored" data-anchor-id="bug-fixes-1">Bug fixes</h3>
+<ul>
+<li>On DuckDB, HC1 and clustered standard errors no longer fail with “Overflow in multiplication of DECIMAL(18)” when a regressor is an integer column and its coefficient times its values reaches 1000 (e.g.&nbsp;<code>y ~ year</code>). The score pass wrote coefficients as decimal literals, which DuckDB multiplies with integer columns in fixed-point arithmetic; they are now double literals. (<a href="https://github.com/grantmcdermott/dbreg/issues/94">#94</a>)</li>
+<li>Factor and <code>i()</code> levels are now ordered as by <code>factor()</code> in R, so the reference level matches <code>fixest</code> and <code>lm()</code>. They were ordered by the database, whose sort order can differ: DuckDB sorts byte-wise, so with levels <code>a</code> and <code>B</code>, <code>B</code> was taken as the reference, and the intercept and factor coefficients of the <code>"moments"</code>, <code>"demean"</code> and <code>"mundlak"</code> strategies differed from <code>fixest</code> (and from <code>"compress"</code>). Slopes were unaffected. (<a href="https://github.com/grantmcdermott/dbreg/issues/114">#114</a>)</li>
+<li>Factor and <code>i()</code> levels that contain a backslash (MySQL, MariaDB, Spark) or a single quote (Spark) are now matched. These backends read such characters differently inside a string literal, so the level’s dummy matched no row: it was dropped without a message and its rows were counted in the reference level, which changed the other estimates. (<a href="https://github.com/grantmcdermott/dbreg/issues/101">#101</a>)</li>
+<li>On SQL Server, factor and <code>i()</code> levels with non-ASCII characters are now matched. They were written as plain literals, which SQL Server reads in the database’s code page: a character outside it (any CJK text in a Latin1 database, say) became <code>?</code>, and some became a near match (an accented letter as its base letter). The level’s dummy then matched no row, or the rows of another level. Levels are now written for the column they are compared with: <code>N'...'</code> for <code>NVARCHAR</code> columns, and converted in the column’s own collation for <code>VARCHAR</code> ones, whose comparison rules stay those of <code>SELECT DISTINCT</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/107">#107</a>)</li>
+<li>With an integer outcome, <code>"compress"</code> and <code>"demean"</code> estimates are now correct on PostgreSQL, SQL Server and SQLite. Averages and sums were taken in integer arithmetic there, which truncates, and gave wrong estimates without any error. Counts no longer use a cast that MySQL and MariaDB reject, and <code>"compress"</code> and <code>dbbinsreg()</code> no longer fail on PostgreSQL with “undefined columns selected”. (<a href="https://github.com/grantmcdermott/dbreg/issues/99">#99</a>)</li>
+<li>Connections from native DBI drivers (RPostgres, RMariaDB, RSQLite, …) are now recognised, so they get their own SQL dialect. These drivers don’t report a database name to <code>DBI::dbGetInfo()</code>, and were treated as an unknown backend. (<a href="https://github.com/grantmcdermott/dbreg/issues/96">#96</a>)</li>
+<li><code>NaN</code> now counts as missing in <code>dbreg()</code>, <code>dbivreg()</code> and <code>dbbinsreg()</code> on DuckDB, Spark and Postgres, like <code>NA</code> and as in R. A floating-point <code>NaN</code> is a value there rather than a <code>NULL</code>, so it passed the missing-value filter and the fit stopped with “missing value where TRUE/FALSE needed”. This includes <code>NaN</code> in a data frame passed as <code>data</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/101">#101</a>)</li>
+<li><code>strategy = "compress"</code> (in <code>dbreg()</code> and <code>dbivreg()</code>) no longer gives wrong estimates or standard errors when a regressor is named like one of its internal columns (<code>n</code>, <code>sum_w</code>, <code>sum_wy</code>, <code>sum_wy_sq</code>, <code>mean_y</code>, <code>wts</code>, …). R read the regressor in place of the internal column, without any error or warning. The internal columns now start with <code>dbreg_</code>, which user columns can’t, so the compressed data returned by <code>data_only = TRUE</code> has columns <code>dbreg_n</code>, <code>dbreg_sum_w</code>, <code>dbreg_sum_wy</code>, etc. (<a href="https://github.com/grantmcdermott/dbreg/issues/98">#98</a>)</li>
+<li><code>dbreg()</code> and <code>dbivreg()</code> no longer lose the residual sum of squares when the outcome is far from zero. Sums of squares of a variable whose variation is small next to its level cancel, so that e.g.&nbsp;adding <code>1e8</code> to the outcome gave zero or <code>NaN</code> standard errors with the <code>"moments"</code>, <code>"compress"</code> and <code>"mundlak"</code> strategies (and wrong <code>"compress"</code> HC1 standard errors with weights). Such variables are now shifted by their means in a second pass over the data, which only runs when it is needed: a mean more than 1000 standard deviations from zero (see <code>dbreg.center_tol</code> in <code>?"dbreg-options"</code>). Estimates are reported for the original variables. Regressors and instruments far from zero (e.g.&nbsp;<code>1e6 + x</code>) are now kept, as by <code>lm()</code>, instead of being dropped as collinear with the intercept. Without an intercept, the squared residuals are summed directly, which also fixes <code>dbbinsreg()</code> standard errors for such outcomes. (<a href="https://github.com/grantmcdermott/dbreg/issues/97">#97</a>)</li>
+<li>On connections that return 64-bit integers (such as RPostgres and SQL Server via ODBC), <code>dbreg()</code> and <code>dbivreg()</code> now handle observation and cluster counts correctly when calculating standard errors, p-values, and confidence intervals. Large fixed-effect and cluster IDs stay distinct, and <code>i()</code> uses their exact values. Predictions also handle 64-bit integer regressors. (<a href="https://github.com/grantmcdermott/dbreg/issues/95">#95</a>)</li>
+<li>With <code>strategy = "demean"</code>, regressors absorbed by the fixed effects are now dropped (and listed in <code>collin.var</code>) even when demeaning leaves rounding noise rather than exact zeros, as in <code>fixest</code>. Previously they could be kept with meaningless estimates and huge standard errors, e.g.&nbsp;a regressor absorbed by a combination of two fixed effects, or one with non-integer values that is constant within a fixed effect. (<a href="https://github.com/grantmcdermott/dbreg/issues/91">#91</a>)</li>
+<li>With <code>strategy = "moments"</code>, regressors dropped because of collinearity are now reported in <code>collin.var</code> and printed, as with the other strategies. (<a href="https://github.com/grantmcdermott/dbreg/issues/91">#91</a>)</li>
+<li><code>dbivreg()</code> with fixed effects now drops exogenous regressors and instruments absorbed by the fixed effects (listed in <code>collin.var</code>), as <code>fixest</code> does. Previously an exactly absorbed one stopped the fit with “Instrument matrix is rank deficient”, and one demeaned to rounding noise was kept with a meaningless estimate. (<a href="https://github.com/grantmcdermott/dbreg/issues/91">#91</a>)</li>
+<li><code>dbbinsreg()</code> quantile bins (<code>binspos = "qs"</code>) are now defined by value rather than with SQL <code>NTILE()</code>, which numbered rows and so split tied <code>x</code> values across bins depending on the backend’s row order. Breaks are exact quantiles (type 2, as in <code>binsreg</code>) and bin 1 is <code>[b0, b1]</code>, bin i is <code>(b_{i-1}, b_i]</code>. Results are now the same on every backend and match <code>binsreg</code>’s bins. The constrained (<code>smooth &gt; 0</code>) path uses the same bins. Evenly spaced bins (<code>binspos = "es"</code>) and user-supplied breaks keep their existing left-closed convention, <code>[b_{i-1}, b_i)</code>. (#87)</li>
+<li><code>dbbinsreg()</code> now stops with a clear message if <code>x</code> contains <code>Inf</code> (or <code>NaN</code>, on a backend where it does not count as missing: see above). Previously these values ended up in the last bin and gave it a non-finite <code>x</code> mean.</li>
+<li><code>dbbinsreg()</code> no longer returns fewer, oddly numbered bins when <code>x</code> is heavily tied (e.g.&nbsp;counts, or <code>month</code>). Repeated quantile breaks are dropped and the remaining bins are numbered 1, 2, …, with a message such as “Ties in <code>x</code> reduced the number of bins from 10 to 3”.</li>
+<li><code>dbbinsreg()</code> no longer drops the extreme rows when <code>x</code> is an exact-decimal column (e.g.&nbsp;PostgreSQL <code>NUMERIC</code>), and handles <code>integer64</code> columns. Rows with a missing cluster are excluded from the bins when clustered SEs are requested, matching what <code>dbreg()</code> fits. <code>binspos = "es"</code> no longer samples <code>x</code> it doesn’t use.</li>
+<li><code>dbbinsreg(binspos = "es")</code> now works on SQLite (it used <code>LEAST()</code>, which SQLite doesn’t have).</li>
+<li>On Spark, the random sample used for large-data bin breaks was Spark’s <code>TABLESAMPLE (n ROWS)</code>, which is a <code>LIMIT</code> rather than a random sample. It now uses a random filter. On all backends the sample is now drawn after removing incomplete rows, so it holds the requested number of usable rows.</li>
+<li>When breaks come from a sample (large data, or <code>randcut &lt; 1</code>), the outer breaks are the true minimum and maximum of <code>x</code>, so no rows fall outside the bins.</li>
+<li>Alternating projections and constrained <code>dbbinsreg()</code> (<code>smooth &gt; 0</code>) now run on open-source Spark and Databricks clusters, which have no <code>CREATE TEMPORARY TABLE ... AS</code>: intermediate results are cached temporary views there, and session temporary tables on Databricks SQL warehouses. (<a href="https://github.com/grantmcdermott/dbreg/issues/89">#89</a>)</li>
+<li><code>dbbinsreg()</code> now works on non-DuckDB backends (e.g.&nbsp;Spark, SQLite) for unconstrained binscatters. Previously it errored with “In-memory data frames are only supported with DuckDB connections”.</li>
+<li><code>dbbinsreg()</code> with <code>p &gt; 0</code> no longer misassigns bin slopes when a bin is empty or dropped for having too few observations (fitted points used the slope of a different bin), and no longer returns <code>NaN</code> for a bin with a single <code>x</code> value.</li>
+<li>Alternating projections no longer fail with an SQL error when a fixed-effect or cluster variable also appears as a regressor. Invalid <code>dbreg.ap_max_iter</code> and <code>dbreg.ap_tol</code> options now produce a clear error. (<a href="https://github.com/grantmcdermott/dbreg/issues/79">#79</a>)</li>
+<li>Fixed a typo in <code>&lt;dbreg.object&gt;$coeftable</code> column names that was obscuring some downstream functions, e.g.&nbsp;stars in <code>modelsummary::modelsummary</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/62">#62</a>)</li>
+<li>Fixed <code>dbreg_is_balanced_panel()</code> to correctly detect unbalanced panels with missing cells (previously only checked for unequal cell counts).</li>
+<li>The CR1 small-sample correction for clustered SEs now uses <code>(G/(G-1)) * ((N-1)/(N-K))</code>, matching <code>fixest</code>, instead of <code>(G/(G-1)) * (N/(N-K))</code>. Similarly, <code>ssc = "nested"</code> now excludes <code>G-1</code> (not <code>G</code>) parameters for each fixed effect nested within the cluster variable. In practice, clustered SEs shift by a relative factor of roughly <code>1/(2N)</code> under the default <code>ssc = "full"</code> (and are essentially unchanged under <code>"nested"</code>), which is negligible for large datasets. But it does mean that <code>dbreg</code> now matches <code>fixest</code> to numerical precision in small samples too. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li>With <code>drop_missings = TRUE</code> (the default), rows with a missing cluster variable are now dropped, as in <code>fixest</code>. Previously they were kept and treated as their own cluster. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li>Clustered SEs for the <code>"compress"</code> strategy no longer stall when there are many grouping columns. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li>Transformed formula terms, e.g.&nbsp;<code>log(y) ~ x</code> or <code>y ~ log(x) + I(x^2)</code>, now throw an informative error. Previously these were silently reduced to their underlying variables (e.g., regressing on <code>x</code> instead of <code>log(x)</code>). Please create such variables in the data (or a database view) first. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li>Requests to omit the intercept (<code>y ~ 0 + x</code> or <code>y ~ x - 1</code>) are now honoured for models without fixed effects, in both <code>dbreg()</code> and <code>dbivreg()</code>. Previously an intercept was always added. As in <code>lm()</code>, the first factor keeps all of its levels and R2 is uncentred. (<a href="https://github.com/grantmcdermott/dbreg/issues/68">#68</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/73">#73</a>)</li>
+<li><code>predict()</code> now rebuilds the design matrix from the model formula, fixing predictions for models with interactions (e.g., <code>"mundlak"</code>), factors, or no intercept. (<a href="https://github.com/grantmcdermott/dbreg/issues/67">#67</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/73">#73</a>)</li>
+<li>Variable names that aren’t valid SQL identifiers (e.g., <code>Sepal.Length</code>, names with spaces, or reserved words) and factor levels with spaces or other special characters now work in <code>dbreg()</code>, <code>dbivreg()</code> and <code>dbbinsreg()</code>. Results use the original names. (<a href="https://github.com/grantmcdermott/dbreg/issues/58">#58</a>)</li>
+<li>Plain factor regressors (without interactions) now work for the <code>"moments"</code>, <code>"demean"</code> and <code>"mundlak"</code> strategies, and factor levels are read from all rows rather than the first 100,000. (<a href="https://github.com/grantmcdermott/dbreg/issues/76">#76</a>)</li>
+<li><code>predict()</code> now errors for <code>"demean"</code> models with more than two fixed effects. Previously it silently ignored the third and later fixed effects, returning incorrect predictions. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li><code>sql_model_matrix()</code> (and thus interaction/factor terms) now generates backend-portable schema and factor-level queries, fixing failures on SQL Server and other non-DuckDB backends. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+<li>Sufficient statistics and HC1/clustered scores are now computed in double precision on all backends. Previously, they were cast to <code>FLOAT</code>, which is single precision on DuckDB, MySQL, Spark and Athena, limiting the <code>"demean"</code> and <code>"mundlak"</code> strategies (and robust SEs) to ~1e-8 accuracy. (<a href="https://github.com/grantmcdermott/dbreg/issues/78">#78</a>)</li>
+<li>The <code>"mundlak"</code> strategy now includes group means of every regressor column, incl.&nbsp;factor dummies and interactions. Previously only raw numeric variables were averaged, so models with factors or interactions didn’t match the equivalent fixed effects estimates. Time-invariant regressors now keep their coefficient (dropping their collinear group mean) instead of erroring. (<a href="https://github.com/grantmcdermott/dbreg/issues/77">#77</a>)</li>
+<li>Clustered SEs for the <code>"compress"</code> strategy no longer error for models with interaction terms.</li>
+</ul>
+</section>
+<section id="documentation" class="level3">
+<h3 class="anchored" data-anchor-id="documentation">Documentation</h3>
+<ul>
+<li>The website now includes a variety of tutorials, including a “Get started” vignette. (<a href="https://github.com/grantmcdermott/dbreg/issues/120">#120</a>)</li>
+</ul>
+</section>
+<section id="internals" class="level3">
+<h3 class="anchored" data-anchor-id="internals">Internals</h3>
+<ul>
+<li>Cross-backend tests: <code>make test-backends</code> fits the same models on PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Spark in containers and checks them against <code>fixest</code>, and can also run against a Databricks workspace. (<a href="https://github.com/grantmcdermott/dbreg/issues/96">#96</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/110">#110</a>)</li>
+<li>Everything that differs between database backends now lives in <code>R/sql_dialect.R</code>. (<a href="https://github.com/grantmcdermott/dbreg/issues/99">#99</a>)</li>
+<li>HC1 and clustered standard errors use shorter queries, and fixed-effect summaries need fewer round trips to the database. (<a href="https://github.com/grantmcdermott/dbreg/issues/116">#116</a>)</li>
+<li>The test suite runs much faster: GLM reference fits on poorly connected fixed effects no longer use needlessly tight <code>fixest</code> tolerances.</li>
+<li>Update maintainer email.</li>
+<li>Added a <code>CLAUDE.md</code> context file for sharper AI-assisted development, as well as a <code>Makefile</code> for automating dev workflows. (<a href="https://github.com/grantmcdermott/dbreg/issues/64">#64</a>)</li>
+<li>Refactored and modularized the codebase to make it more efficient and safer. (<a href="https://github.com/grantmcdermott/dbreg/issues/65">#65</a>)</li>
+<li>Much faster cluster-robust SEs for the <code>"compress"</code> strategy with many clusters. Cluster scores are now aggregated with sparse matrix operations (<a href="https://github.com/grantmcdermott/dbreg/issues/72">#72</a>) and, when there are few compressed cells (e.g.&nbsp;a panel clustered by unit), summed directly in the database instead of being fetched into R (<a href="https://github.com/grantmcdermott/dbreg/issues/84">#84</a>).</li>
+<li>Internal arguments now flow through a single <code>inputs</code> environment (filled in place via <code>env2env()</code>), simplifying function signatures. (<a href="https://github.com/grantmcdermott/dbreg/issues/74">#74</a>)</li>
+<li>Estimation internals now share a common set of building blocks (estimation frames, a cross-moment matrix, estimator fits, and a SQL score pass for robust/clustered meat matrices), which <code>dbreg()</code> and <code>dbivreg()</code> both use. This removes a lot of duplicated code and should make it easier to add new estimators. (<a href="https://github.com/grantmcdermott/dbreg/issues/66">#66</a>)</li>
+</ul>
+</section>
+</section>
+<section id="v0.0.3" class="level2">
+<h2 class="anchored" data-anchor-id="v0.0.3">v0.0.3</h2>
+<p><em><strong>dbreg</strong> v0.0.3 is a big release, containing many new features and some important breaking changes. We have closed out most of items on our <a href="https://github.com/grantmcdermott/dbreg/issues/5">TODO</a> list and this will probably be our final “beta” release before submitting to CRAN.</em></p>
+<section id="website" class="level3">
+<h3 class="anchored" data-anchor-id="website">Website</h3>
+<ul>
+<li>We finally have a package website: <a href="https://grantmcdermott.com/dbreg/index.html">grantmcdermott.com/dbreg</a> 🎉</li>
+</ul>
+</section>
+<section id="breaking-changes" class="level3">
+<h3 class="anchored" data-anchor-id="breaking-changes">Breaking changes</h3>
+<ul>
+<li>The behaviour of the <code>"mundlak"</code> strategy has been changed. (<a href="https://github.com/grantmcdermott/dbreg/issues/24">#24</a>)
+<ul>
+<li>The old <code>"mundlak"</code> strategy is remapped to the new <code>"demean"</code> (alias <code>"within"</code>) strategy, to better reflect the fact that this strategy invokes a (double) demeaning transformation. Users who want the old behaviour should thus use <code>"demean"</code> instead of <code>"mundlak"</code>.</li>
+<li>Simultaneously, we now provide a revised <code>"mundlak"</code> strategy that implements a “true” Mundlak/CRE estimator; see New features below.</li>
+</ul></li>
+<li>For estimations with two fixed effects on <em>unbalanced</em> panels, <code>strategy="auto"</code> now errors when the compression limits are exceeded. It does this to avoid silently selecting a different estimand (i.e., Mundlak/CRE instead of TWFE). For these ambiguous cases, users will now be prompted to explicitly choose <code>"compress"</code> (with higher limits) or <code>"mundlak"</code> (different model and thus potentially different coefficients). (<a href="https://github.com/grantmcdermott/dbreg/issues/24">#24</a>)</li>
+<li>The default <code>verbose</code> behaviour is changed to <code>FALSE</code>. Users can revert to the old behaviour for a single call (i.e., <code>dbreg(..., verbose = TRUE)</code>), or set it globally (i.e., <code>options(dbreg.verbose = TRUE)</code>). (<a href="https://github.com/grantmcdermott/dbreg/issues/33">#33</a>)</li>
+<li>Technically not a breaking change, since we currently support backwards compatibility, but several minor arguments have been renamed/superseded. (<a href="https://github.com/grantmcdermott/dbreg/issues/34">#34</a>)
+<ul>
+<li><code>query_only</code> -&gt; <code>sql_only</code> (in <code>dbreg</code>)</li>
+<li><code>fes</code> -&gt; <code>fe</code> (in <code>print.dbreg</code>, <code>coef.dbreg</code>, <code>confint.dbreg</code>, etc.)</li>
+</ul></li>
+</ul>
+</section>
+<section id="new-features-2" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-2">New features</h3>
+<p>Major new features</p>
+<ul>
+<li><p>We have added new/revised acceleration strategies. (<a href="https://github.com/grantmcdermott/dbreg/issues/24">#24</a>)</p>
+<ul>
+<li>The <code>"demean"</code> (alias <code>"within"</code>) strategy implements a (double) demeaning transformation and is particularly suited to (balanced) panels with one or two fixed effects. Note the underlying query is the same as the <em>old</em> <code>"mundlak"</code> strategy, which was somewhat erroneously named. Speaking of which…</li>
+<li>The revised <code>"mundlak"</code> strategy now implements a “true” Mundlak/CRE (correlated random effects) estimator by regressing Y on X plus group means of X. Unlike the <code>"demean"</code> strategy (above), this revised <code>"mundlak"</code> model obtains consistent coefficients regardless of panel structure (incl. unbalanced panels) and supports any number of fixed effects. However, users should note that Mundlak/CRE is a different model from “vanilla” fixed effects—albeit asymptotically equivalent under certain assumptions—and may obtain different coefficients as a result.</li>
+<li>Please consult the expanded <code>Acceleration Strategies</code> section in the <code>?dbreg</code> helpfile for technical details.</li>
+</ul></li>
+<li><p>Add support for clustered standard errors. Follows the <code>fixest</code> API:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbreg</span>(..., <span class="at">vcov =</span> <span class="sc">~</span>cluster_var)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Please note that these clustered SEs are computed <em>analytically</em> (not bootstrapped) and should thus add minimal overhead to your regressions. See the updated README for examples. (<a href="https://github.com/grantmcdermott/dbreg/issues/29">#29</a>)</p></li>
+<li><p>Added support for binscatter regressions on database backends via the <code>dbbinsreg()</code> function. This function attempts to mimic the main API of the <strong>binsreg</strong> package (modulo some simplifications), but should be much faster on big datasets. (<a href="https://github.com/grantmcdermott/dbreg/issues/32">#32</a>)</p></li>
+<li><p>Added support for interaction terms in formulas (e.g., <code>y ~ x1 * x2 | fe</code>). Interactions are expanded to SQL via the new (user-facing) <code>sql_model_matrix()</code> function and work with all acceleration strategies. Collinear terms (e.g., treatment main effects absorbed by unit FEs in DiD models) are automatically detected and dropped. (<a href="https://github.com/grantmcdermott/dbreg/issues/48">#48</a>)</p>
+<ul>
+<li><p>Note that interactions support also enables basic event-study estimations, although the reference period needs to be specified manually, e.g.:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"base_did"</span>, <span class="at">package =</span> <span class="st">"fixest"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>did <span class="ot">=</span> <span class="fu">transform</span>(base_did, <span class="at">period =</span> <span class="fu">factor</span>(period))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>did<span class="sc">$</span>period <span class="ot">=</span> <span class="fu">relevel</span>(did<span class="sc">$</span>period, <span class="at">ref =</span> <span class="st">"5"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dbreg</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> treat<span class="sc">:</span>period <span class="sc">|</span> id <span class="sc">+</span> period, <span class="at">data =</span> did)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul></li>
+</ul>
+<p>Other new features</p>
+<ul>
+<li>The <code>"auto"</code> strategy logic now considers a <code>compress_nmax</code> threshold, which governs the maximum allowable size of the compressed data object (default threshold = 1 million rows). This additional guardrail is intended to avoid cases where the <code>"compress"</code> strategy satisfies the <code>compress_ratio</code> threshold, but could still return a prohibitively large dataset. The most common example would be querying a massive dataset on a remote database, where network latency makes data I/O transfer expensive, even though we’ve achieved good compression relative to the original data size. (<a href="https://github.com/grantmcdermott/dbreg/issues/10">#10</a>)
+<ul>
+<li>Aside: Improved documentation and messaging (when <code>verbose = TRUE</code>) should also help users understand the <code>"auto"</code> strategy decision tree.</li>
+</ul></li>
+<li>Enabled weights for double demean (within) specification. (<a href="https://github.com/grantmcdermott/dbreg/issues/13">#13</a>)</li>
+<li>Estimations now report some goodness-of-fit statistics like R2 and RMSE, powered by the (user-facing) <code>gof()</code> function. (<a href="https://github.com/grantmcdermott/dbreg/issues/21">#21</a>)</li>
+<li>Added support for various <code>*.dbreg</code> methods (<a href="https://github.com/grantmcdermott/dbreg/issues/21">#21</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/30">#30</a>):
+<ul>
+<li>From <strong>stats</strong>: <code>coef()</code>, <code>confint()</code>, <code>predict()</code>, and <code>vcov()</code>.</li>
+<li>From <strong>broom</strong>/<strong>generics</strong>: <code>tidy()</code> and <code>glance()</code>. These also enable post-processing operations like exporting results to coefficient tables via <code>modelsummary::msummary()</code>. Thanks to <a href="https://github.com/HariharanJayashankar"><span class="citation" data-cites="HariharanJayashankar">@HariharanJayashankar</span></a> for the request in <a href="https://github.com/grantmcdermott/dbreg/issues/20">#20</a>.</li>
+</ul></li>
+<li>Better documentation. (<a href="https://github.com/grantmcdermott/dbreg/issues/28">#28</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/36">#36</a>, <a href="https://github.com/grantmcdermott/dbreg/issues/43">#43</a>, and various other PRs)</li>
+</ul>
+<p>Bug fixes</p>
+<ul>
+<li>Added QR decomposition fallback for regression calculations, for cases where the default Cholesky solver fails. (<a href="https://github.com/grantmcdermott/dbreg/issues/7">#7</a>)</li>
+<li>Improved integration for running regressions on AWS Athena datasets via the <strong>noctua</strong> package/driver. (<a href="https://github.com/grantmcdermott/dbreg/issues/8">#8</a>)</li>
+<li>Automatically drop incomplete cases (i.e., missing values) prior to any aggregation steps, avoiding mismatched matrices during estimation. (<a href="https://github.com/grantmcdermott/dbreg/issues/19">#19</a>)</li>
+<li>User-specified <code>compress_ratio</code> values should now bind in all cases. Previously, these could sometimes be silently ignored due to internal overrides. Also, clarify in the argument documentation that the default (automatic) <code>compress_ratio</code> threshold can vary based on heuristics related to model structure. (<a href="https://github.com/grantmcdermott/dbreg/issues/25">#25</a>)</li>
+<li>Correctly estimate HC1 standard errors for the <code>"moments"</code>, <code>"demean"</code>, and <code>"mundlak"</code> strategies. While the old analytic HC1 approach worked (and still does) for the <code>"compress"</code> case, it led to misleading SEs for these other strategies. The fix does impose some additional computational overhead, since it requires a second pass over the data to calculate the individual errors and “meat” of the sandwich matrix. But testing suggests that this leads to a &lt;2x increase in total estimation time, which seems a reasonable tradeoff for heteroskedastic-robust SEs. (<a href="https://github.com/grantmcdermott/dbreg/issues/27">#27</a>)</li>
+<li>Fixed a bug for in-memory <code>dbreg(..., data = &lt;data&gt;)</code> cases, where factor variables in X could cause the <code>"compress"</code> strategy to fail. (<a href="https://github.com/grantmcdermott/dbreg/issues/41">#41</a>)</li>
+</ul>
+<p>Internals</p>
+<ul>
+<li>Added unit testing framework using <strong>tinytest</strong>. (<a href="https://github.com/grantmcdermott/dbreg/issues/16">#16</a>)</li>
+<li>Added GitHub Actions CI. (<a href="https://github.com/grantmcdermott/dbreg/issues/18">#18</a>)</li>
+</ul>
+</section>
+</section>
+<section id="v0.0.2" class="level2">
+<h2 class="anchored" data-anchor-id="v0.0.2">v0.0.2</h2>
+<p><strong>IMPORTANT BREAKING CHANGE:</strong></p>
+<p>The package has been renamed to <strong>dbreg</strong> to better reflect the fact that it supports multiple database backends. (<a href="https://github.com/grantmcdermott/dbreg/issues/4">#4</a>)</p>
+<p>Other breaking changes</p>
+<ul>
+<li>The default <code>vcov</code> is now “iid”. (<a href="https://github.com/grantmcdermott/dbreg/issues/2">#2</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
+</ul>
+<p>New features</p>
+<ul>
+<li>The new <code>dbreg(..., strategy = &lt;strategy&gt;)</code> argument allows users to choose between different acceleration strategies for efficient computation of the regression coefficients and standard errors. This includes <code>"compress"</code> (the old default), as well as <code>"mundlak"</code> or <code>"moments"</code>. The latter two strategies are newly introduced in <strong>dbreg</strong> v0.0.2 and offer important advantages in the case of true panel data. If an explicit strategy is not provided by the user, then <code>dbreg()</code> will invoke some internal heuristics to determine the optimal strategy based on the size and structure of the data. (<a href="https://github.com/grantmcdermott/dbreg/issues/2">#2</a> <a href="https://github.com/jamesbrandecon"><span class="citation" data-cites="jamesbrandecon">@jamesbrandecon</span></a> and <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="https://github.com/jamesbrandecon"><span class="citation" data-cites="jamesbrandecon">@jamesbrandecon</span></a> has joined the project as a core contributor.</li>
+</ul>
+</section>
+<section id="v0.0.1" class="level2">
+<h2 class="anchored" data-anchor-id="v0.0.1">v0.0.1</h2>
+<ul>
+<li>Initial GitHub release (as <strong>duckreg</strong>).</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/grantmcdermott\.com\/dbreg\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
